@@ -10,41 +10,7 @@ Macのトラックパッドをカスタマイズできる
 ファイルとかアプリを簡単に探して起動できる
 
 
-## ■環境設定
 
-・Homebrew（ターミナルから簡単にインストールするためのツール）のインストール  
-$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-
-・Git のインストール  
-$ brew install git
-
-・rbenvとruby-buildのインストール  
-$ brew install rbenv ruby-build
-
-・パスの設定  
-$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile  
-$ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile  
-$ exec $SHELL -l  
-
-
-・rubyのインストール  
-$ rbenv install 2.0.0-p481
-
-・railsプロジェクトを作成  
-$ mkdir rails_projects
-
-・railsプロジェクトに移動  
-$ cd rails_projects
-
-・rubyのローカルバージョン設定  
-$ rbenv local 2.0.0-p481
-
-・rubyのバージョン確認  
-$ ruby -v
-
-・railsのインストール  
-$ gem install rails --no-ri --no-doc  
-$ rbenv rehash
 
 ■twitterアプリの作成  
 $ rails new twitter
