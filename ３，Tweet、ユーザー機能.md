@@ -1,13 +1,14 @@
-$ rails new twitter
+### ■Twitterアプリの作成  
+$ rails new twitter  
 $ cd twitter
 
-・config/environments以下の3つのファイルで1行目を以下で書き換え
+・config/environments以下の3つのファイルで1行目を以下で書き換え  
 Twitter::Application.configure do
 
-・rake secretの設定
+・rake secretの設定  
+**config/initializers/secret_token.rb**
 
 ```
-config/initializers/secret_token.rb
 require 'securerandom'
 def secure_token
   token_file = Rails.root.join('.secret')
@@ -30,30 +31,38 @@ Twitter::Application.config.secret_key_base = secure_token
 ・rails serverで表示されるか確認 (Ctrl + Cで中止)
 
 
-## ■投稿、ユーザーをつくる
-・tweetを生成
+### ■Tweet、ユーザーをつくる  
+・tweetを生成  
 $ rails generate scaffold Tweet content:string user_id:integer
 
-・140字に文字を投稿を制限する
-app/models/micropost.rb
+・140字に文字を投稿を制限する  
+**app/models/tweet.rb**  
+```
 class Tweet < ActiveRecord::Base
   validates :content, length: { maximum: 140 }
 end
-・userを生成
+```
+・userを生成  
 $ rails generate scaffold User name:string email:string
 
-・userとtweetを関連付ける
-app/models/user.rb
+・userとtweetを関連付ける  
+**app/models/user.rb**  
+```
 class User < ActiveRecord::Base
   has_many :tweets
 end
-app/models/tweet.rb
+```
+**app/models/tweet.rb**
+```
 class Micropost < ActiveRecord::Base
   belongs_to :user
   validates :content, length: { maximum: 140 }
 end
-・user/showでtweetを表示
-app/views/show.html.erb
+```
+
+・user/showでtweetを表示  
+**app/views/show.html.erb**  
+```
 <p id="notice"><%= notice %></p>
 
 <p>
@@ -76,4 +85,4 @@ app/views/show.html.erb
 	</div>
 	<hr>
 <% end %>
-
+```
