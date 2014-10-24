@@ -1,4 +1,4 @@
-### ■Twitterアプリの作成  
+### ■Twitterアプリの作成・環境設定  
 $ rails new twitter  
 $ cd twitter
 
@@ -26,7 +26,12 @@ end
 Twitter::Application.config.secret_key_base = secure_token
 ```
 
+・Gemfileを以下からコピー
+https://github.com/muraikenta/twitter/blob/master/Gemfile
 
+・Gemでライブラリをいれる  
+$ bundle update  
+$ bundle install --without production  
 
 ・rails serverで表示されるか確認 (Ctrl + Cで中止)
 
