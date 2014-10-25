@@ -26,8 +26,9 @@ end
 Twitter::Application.config.secret_key_base = secure_token
 ```
 
-・Gemfileを以下からコピー
-https://github.com/muraikenta/twitter/blob/master/Gemfile
+・Gemfileを以下からコピー  
+https://github.com/muraikenta/twitter/blob/master/Gemfile  
+の内容をアプリ直下のGemfileに書き換え
 
 ・Gemでライブラリをいれる  
 $ bundle update  
