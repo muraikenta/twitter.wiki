@@ -49,7 +49,10 @@ class Tweet < ActiveRecord::Base
 end
 ```
 ・userを生成  
-$ rails generate scaffold User name:string email:string
+$ rails generate scaffold User name:string email:string  
+  
+・マイグレーション（データベースに反映させる）  
+$ rake db:migrate
 
 ・userとtweetを関連付ける  
 **app/models/user.rb**  
@@ -91,4 +94,6 @@ end
 	</div>
 	<hr>
 <% end %>
-```
+```  
+
+・サンプルコードはbranchのchapter3を参照
