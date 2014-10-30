@@ -69,7 +69,7 @@ end
 ```
 
 ・user/showでtweetを表示  
-**app/views/show.html.erb**  
+**app/views/users/show.html.erb**  
 ```rhtml
 <p id="notice"><%= notice %></p>
 
