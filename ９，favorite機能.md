@@ -1,10 +1,10 @@
-### ■favoriteテーブル作成
-・favoriteモデル作成
-$ rails generate model Favorite user_id:integer tweet_id:integer
+### ■favoriteテーブル作成  
+・favoriteモデル作成  
+$ rails generate model Favorite user_id:integer tweet_id:integer  
 $ rake db:migrate
 
-・indexを追加、user_idとtweet_idをセットで一意にする
-db/migrate/[timestamp]_create_favorites.rb
+・indexを追加、user_idとtweet_idをセットで一意にする  
+**db/migrate/[timestamp]_create_favorites.rb**
 ```rb
 class CreateFavorites < ActiveRecord::Migration
   def change
@@ -26,9 +26,9 @@ end
 $ db:migrate
 
 
-■アソシエーションをつくる
-・favoriteモデル
-app/models/favorite.rb
+### ■アソシエーションをつくる  
+・favoriteモデル  
+**app/models/favorite.rb**
 ```rb
 class Favorite < ActiveRecord::Base
   belongs_to :user
@@ -36,8 +36,8 @@ class Favorite < ActiveRecord::Base
 end
 ```
 
-・userモデル
-app/models/user.rb
+・userモデル  
+**app/models/user.rb**
 ```rb
 ・・・
   # お気に入り
@@ -46,8 +46,8 @@ app/models/user.rb
 ・・・
 ```
 
-・tweetモデル
-app/models/tweet.rb
+・tweetモデル  
+**app/models/tweet.rb**
 ```rb
 ・・・
   has_many :favorites
@@ -55,8 +55,8 @@ app/models/tweet.rb
 ・・・
 ```
 
-### ■ルーティング
-app/config/routes.rb
+### ■ルーティング  
+**app/config/routes.rb**
 ```
 Rails.application.routes.draw do
   root  'about#index'
@@ -78,9 +78,9 @@ Rails.application.routes.draw do
 end
 ```
 
-■favoriteのView
-・お気に入りボタンの設置
-app/views/tweets/_tweet.html.erb
+### ■favoriteのView  
+・お気に入りボタンの設置  
+**app/views/tweets/_tweet.html.erb**
 ```rhtml
 <li>
   <%= link_to profile_image_for(tweet.user) %>
