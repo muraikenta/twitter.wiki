@@ -7,8 +7,7 @@ Twitter::Application.configure do
 
 ・rake secretの設定  
 **config/initializers/secret_token.rb**
-
-```
+```rb
 require 'securerandom'
 def secure_token
   token_file = Rails.root.join('.secret')
@@ -43,7 +42,7 @@ $ rails generate scaffold Tweet content:string user_id:integer
 
 ・140字に文字を投稿を制限する  
 **app/models/tweet.rb**  
-```
+```rb
 class Tweet < ActiveRecord::Base
   validates :content, length: { maximum: 140 }
 end
@@ -56,13 +55,13 @@ $ rake db:migrate
 
 ・userとtweetを関連付ける  
 **app/models/user.rb**  
-```
+```rb
 class User < ActiveRecord::Base
   has_many :tweets
 end
 ```
 **app/models/tweet.rb**
-```
+```rb
 class Micropost < ActiveRecord::Base
   belongs_to :user
   validates :content, length: { maximum: 140 }
@@ -71,7 +70,7 @@ end
 
 ・user/showでtweetを表示  
 **app/views/show.html.erb**  
-```
+```rhtml
 <p id="notice"><%= notice %></p>
 
 <p>
