@@ -50,10 +50,10 @@ end
 
 
 ・userをscaffoldで生成  
-**【課題】**  
-name:string  
-email:string  
-をカラムにもつUserモデルをscaffoldしてください。
+> **【課題】**  
+> name:string  
+> email:string  
+> をカラムにもつUserモデルをscaffoldしてください。
 
   
 ・マイグレーション（データベースに反映させる）  
