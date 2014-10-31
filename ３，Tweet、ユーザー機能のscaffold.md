@@ -3,7 +3,9 @@ $ rails new twitter
 $ cd twitter
 
 ・config/environments以下の3つのファイルで1行目を以下で書き換え  
+```
 Twitter::Application.configure do
+```
 
 ・rake secretの設定  
 **config/initializers/secret_token.rb**
