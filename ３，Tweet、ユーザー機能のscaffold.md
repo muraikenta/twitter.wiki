@@ -37,7 +37,7 @@ $ bundle install --without production
 
 
 ### ■Tweet、ユーザーをつくる  
-・tweetを生成  
+・tweetをscaffoldで生成  
 $ rails generate scaffold Tweet content:string user_id:integer
 
 ・140字に文字を投稿を制限する  
@@ -47,8 +47,14 @@ class Tweet < ActiveRecord::Base
   validates :content, length: { maximum: 140 }
 end
 ```
-・userを生成  
-$ rails generate scaffold User name:string email:string  
+
+
+・userをscaffoldで生成  
+**【課題】**  
+name:string  
+email:string  
+をカラムにもつUserモデルをscaffoldしてください。
+
   
 ・マイグレーション（データベースに反映させる）  
 $ rake db:migrate
@@ -60,9 +66,10 @@ class User < ActiveRecord::Base
   has_many :tweets
 end
 ```
+
 **app/models/tweet.rb**
 ```rb
-class Micropost < ActiveRecord::Base
+class Tweet < ActiveRecord::Base
   belongs_to :user
   validates :content, length: { maximum: 140 }
 end
