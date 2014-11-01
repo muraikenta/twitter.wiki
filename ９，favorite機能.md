@@ -23,7 +23,7 @@ end
 ```
 
 ・マイグレーション  
-$ db:migrate
+$ rake db:migrate
 
 
 ### ■アソシエーションをつくる  
