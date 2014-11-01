@@ -1,1 +1,3 @@
-Welcome to the twitter wiki!
+Progate Campへようこそ！　　
+Twitterと似たWEBアプリを作りながらRuby On Railsを覚えましょう。
+
