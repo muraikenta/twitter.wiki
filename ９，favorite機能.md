@@ -70,7 +70,7 @@ Rails.application.routes.draw do
   end
   resources :tweets do
     member do
-      get : :favorite
+      get :favorite
     end
   end
   resources :sessions, only: [:new, :create, :destroy]
