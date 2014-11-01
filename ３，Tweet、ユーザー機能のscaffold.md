@@ -104,4 +104,12 @@ end
 <% end %>
 ```  
 
+### ■CSS、.gitignoreをコピー  
+・app/assets/stylesheets/custom.css.scssをコピー    https://github.com/muraikenta/twitter/edit/master/app/assets/stylesheets/custom.css.scss  
+からコピペ
+
+.gitignoreをコピー  
+https://github.com/muraikenta/twitter/blob/master/.gitignore  
+からコピペ
+
 ・サンプルコードはbranchのchapter3を参照
