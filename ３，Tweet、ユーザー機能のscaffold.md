@@ -40,7 +40,9 @@ $ bundle install --without production
 
 ### ■Tweet、ユーザーをつくる  
 ・tweetをscaffoldで生成  
-$ rails generate scaffold Tweet content:string user_id:integer
+$ rails generate scaffold Tweet content:string user_id:integer  
+
+$ rake db:migrate  
 
 ・140字に文字を投稿を制限する  
 **app/models/tweet.rb**  
