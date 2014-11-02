@@ -32,8 +32,10 @@ https://github.com/muraikenta/twitter/blob/master/Gemfile
 の内容をアプリ直下のGemfileに書き換え
 
 ・Gemでライブラリをいれる  
-$ bundle update  
 $ bundle install --without production  
+$ bundle update  
+$ bundle install
+
 
 ・rails serverで表示されるか確認 (Ctrl + Cで中止)
 
