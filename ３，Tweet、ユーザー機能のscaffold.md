@@ -117,4 +117,7 @@ https://github.com/muraikenta/twitter/blob/master/.gitignore
 からコピペ
 
 ・サンプルコードはbranchのchapter3を参照
-https://github.com/muraikenta/twitter/tree/chapter3
+https://github.com/muraikenta/twitter/tree/chapter3　　
+
+
+・app/assets/stylesheets/scaffold.css.scssを削除
