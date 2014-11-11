@@ -55,6 +55,23 @@ end
 ・・・
 ```
 
+・app/models/user.rb
+```rb
+・・・
+  def favorite?(tweet)
+    favorites.find_by(tweet_id: tweet.id)
+  end
+
+  def favorite!(tweet)
+    favorites.create!(tweet_id: tweet.id)
+  end
+
+  def unfavorite!(tweet)
+    favorites.find_by(tweet_id: tweet.id).destroy
+  end
+・・・
+```
+
 ### ■ルーティング  
 **app/config/routes.rb**
 ```
