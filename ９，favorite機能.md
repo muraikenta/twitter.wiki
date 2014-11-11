@@ -206,3 +206,7 @@ $('#favorites').text('<%= current_user.favorites.count %>')
 $('#tweet_<%= @tweet.id %>').html('<%= escape_javascript(render("favorites/favorite_btn", tweet: @tweet)) %>');
 $('#favorites').text('<%= current_user.favorites.count %>');
 ```
+
+【課題】
+☆の横にそのツイートがお気に入りされている数を表示。
+その数をクリックしたら、そのツイートをお気に入りしているユーザーの一覧ページに飛ばす
