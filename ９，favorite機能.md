@@ -78,6 +78,17 @@ Rails.application.routes.draw do
 end
 ```
 
+### ■コントローラー  
+**app/controllers/favorites_controller.rb**
+```rb
+  def favorite
+    @title = 'Favorite Tweets'
+    @tweet = current_user.tweets.build
+    @feed_tweets = current_user.favorite_tweets.paginate(page: params[:page])
+    render 'about/index'
+  end
+```
+
 ### ■favoriteのView  
 ・お気に入りボタンの設置  
 **app/views/tweets/_tweet.html.erb**
@@ -110,4 +121,57 @@ end
 </li>
 ```
 
-・
+・app/views/favorites/_favorite_btn.html.erb
+```rhtml
+<% if current_user.favorite?(tweet) %>
+    <%= render 'favorites/destroy', tweet: tweet %>
+<% else %>
+    <%= render 'favorites/create', tweet: tweet %>
+<% end %>
+```
+
+・app/views/favorites/_create.html.erb
+```rhtml
+<%= link_to favorites_path(tweet_id: tweet.id), remote: true, method: :post, class: 'favorite-link' do %>
+  <i class="fa fa-star unfavorite-star"></i>
+<% end %>
+```
+
+・app/views/favorites/_destroy.html.erb
+```rhtml
+<%= link_to favorite_path(current_user.favorites.find_by(tweet_id: tweet.id)), remote: true, method: :delete, class: 'favorite-link' do %>
+  <i class="fa fa-star favorite-star"></i>
+<% end %>
+```
+
+### ■お気に入り機能実装
+app/controllers/favorites_controller.rb
+```
+class FavoritesController < ApplicationController
+  before_action :signed_in_user
+
+  def create
+    @tweet = Tweet.find(params[:tweet_id])
+    current_user.favorite!(@tweet)
+  end
+
+  def destroy
+    @tweet = Favorite.find(params[:id]).tweet
+    current_user.unfavorite!(@tweet)
+  end
+end
+
+```
+
+### ■Ajax
+app/views/favorites/_create.js.erb
+```rhtml
+$('#tweet_<%= @tweet.id %>').html('<%= escape_javascript(render("favorites/favorite_btn", tweet: @tweet)) %>')
+$('#favorites').text('<%= current_user.favorites.count %>')
+```
+
+app/views/favorites/_destroy.js.erb
+```rhtml
+$('#tweet_<%= @tweet.id %>').html('<%= escape_javascript(render("favorites/favorite_btn", tweet: @tweet)) %>');
+$('#favorites').text('<%= current_user.favorites.count %>');
+```
