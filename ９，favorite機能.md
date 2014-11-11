@@ -68,12 +68,8 @@ Rails.application.routes.draw do
       get :following, :followers, :favorite
     end
   end
-  resources :tweets do
-    member do
-      get :favorite
-    end
-  end
   resources :sessions, only: [:new, :create, :destroy]
+  resources :favorites, only: [:create, :destroy]
   resources :relationships, only: [:create, :destroy]
 end
 ```
