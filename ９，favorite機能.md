@@ -94,12 +94,20 @@ end
 ### ■コントローラー  
 **app/controllers/favorites_controller.rb**
 ```rb
-  def favorite
-    @title = 'Favorite Tweets'
-    @tweet = current_user.tweets.build
-    @feed_tweets = current_user.favorite_tweets.paginate(page: params[:page])
-    render 'about/index'
+class FavoritesController < ApplicationController
+  before_action :signed_in_user
+
+  def create
+    @tweet = Tweet.find(params[:tweet_id])
+    current_user.favorite!(@tweet)
   end
+
+  def destroy
+    @tweet = Favorite.find(params[:id]).tweet
+    current_user.unfavorite!(@tweet)
+  end
+end
+
 ```
 
 ### ■favoriteのView  
