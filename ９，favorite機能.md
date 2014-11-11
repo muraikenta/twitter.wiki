@@ -85,6 +85,7 @@ Rails.application.routes.draw do
       get :following, :followers, :favorite
     end
   end
+  resources :tweets
   resources :sessions, only: [:new, :create, :destroy]
   resources :favorites, only: [:create, :destroy]
   resources :relationships, only: [:create, :destroy]
