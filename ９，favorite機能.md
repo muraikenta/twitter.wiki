@@ -195,13 +195,13 @@ end
 ```
 
 ### ■Ajax
-**app/views/favorites/_create.js.erb**
+**app/views/favorites/create.js.erb**
 ```rhtml
 $('#tweet_<%= @tweet.id %>').html('<%= escape_javascript(render("favorites/favorite_btn", tweet: @tweet)) %>')
 $('#favorites').text('<%= current_user.favorites.count %>')
 ```
 
-**app/views/favorites/_destroy.js.erb**
+**app/views/favorites/destroy.js.erb**
 ```rhtml
 $('#tweet_<%= @tweet.id %>').html('<%= escape_javascript(render("favorites/favorite_btn", tweet: @tweet)) %>');
 $('#favorites').text('<%= current_user.favorites.count %>');
