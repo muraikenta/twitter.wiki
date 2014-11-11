@@ -121,7 +121,7 @@ end
 </li>
 ```
 
-・app/views/favorites/_favorite_btn.html.erb
+**app/views/favorites/_favorite_btn.html.erb**
 ```rhtml
 <% if current_user.favorite?(tweet) %>
     <%= render 'favorites/destroy', tweet: tweet %>
@@ -130,14 +130,14 @@ end
 <% end %>
 ```
 
-・app/views/favorites/_create.html.erb
+**app/views/favorites/_create.html.erb**
 ```rhtml
 <%= link_to favorites_path(tweet_id: tweet.id), remote: true, method: :post, class: 'favorite-link' do %>
   <i class="fa fa-star unfavorite-star"></i>
 <% end %>
 ```
 
-・app/views/favorites/_destroy.html.erb
+**app/views/favorites/_destroy.html.erb**
 ```rhtml
 <%= link_to favorite_path(current_user.favorites.find_by(tweet_id: tweet.id)), remote: true, method: :delete, class: 'favorite-link' do %>
   <i class="fa fa-star favorite-star"></i>
@@ -145,7 +145,7 @@ end
 ```
 
 ### ■お気に入り機能実装
-app/controllers/favorites_controller.rb
+**app/controllers/favorites_controller.rb**
 ```
 class FavoritesController < ApplicationController
   before_action :signed_in_user
@@ -164,13 +164,13 @@ end
 ```
 
 ### ■Ajax
-app/views/favorites/_create.js.erb
+**app/views/favorites/_create.js.erb**
 ```rhtml
 $('#tweet_<%= @tweet.id %>').html('<%= escape_javascript(render("favorites/favorite_btn", tweet: @tweet)) %>')
 $('#favorites').text('<%= current_user.favorites.count %>')
 ```
 
-app/views/favorites/_destroy.js.erb
+**app/views/favorites/_destroy.js.erb**
 ```rhtml
 $('#tweet_<%= @tweet.id %>').html('<%= escape_javascript(render("favorites/favorite_btn", tweet: @tweet)) %>');
 $('#favorites').text('<%= current_user.favorites.count %>');
