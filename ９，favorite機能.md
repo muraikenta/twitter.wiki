@@ -42,7 +42,7 @@ end
 ・・・
   # お気に入り
   has_many :favorites
-  has_many :favorite_tweets, through: :favorites
+  has_many :favorite_tweets, through: :favorites, source: :tweet
 ・・・
 ```
 
@@ -51,7 +51,7 @@ end
 ```rb
 ・・・
   has_many :favorites
-  has_many :favoriting_users, through: :favorites
+  has_many :favoriting_users, through: :favorites, source: :user
 ・・・
 ```
 
@@ -83,12 +83,15 @@ end
 **app/views/tweets/_tweet.html.erb**
 ```rhtml
 <li>
-  <%= link_to profile_image_for(tweet.user) %>
+	<%= link_to profile_image_for(tweet.user) %>
   <span class="user">
     <%= link_to tweet.user.name, tweet.user %>
   </span>
   <span class="content"><%= tweet.content %></span>
-  <i class="fa fa-star"></i>
+  <i class="fa fa-reply reply-btn"></i>
+  <span id="tweet_<%= tweet.id %>">
+    <%= render 'favorites/favorite_btn', tweet: tweet %>
+  </span>
   <span class="timestamp">
     Posted <%= time_ago_in_words(tweet.created_at) %> ago.
   </span>
@@ -97,6 +100,13 @@ end
                                      data: { confirm: "You sure?" },
                                      title: tweet.content %>
   <% end %>
+  <div class="reply">
+    <%= form_for Tweet.new, url:{ controller: :tweets, action: :reply, id: tweet.id } do |f| %>
+      <%= f.hidden_field :reply_to, value: tweet.id %>
+      <%= text_area_tag 'tweet[content]', "@#{tweet.user.name}", placeholder: 'reply' %>
+      <%= f.submit 'tweet', class: "btn btn-primary" %>
+    <% end %>
+  </div>
 </li>
 ```
 
