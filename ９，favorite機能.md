@@ -210,3 +210,20 @@ $('#favorites').text('<%= current_user.favorites.count %>');
 【課題】
 ☆の横にそのツイートがお気に入りされている数を表示。
 その数をクリックしたら、そのツイートをお気に入りしているユーザーの一覧ページに飛ばす
+
+**app/views/tweets/favorites.html.erb**
+```
+<h1>Tweet</h1>
+
+<%= render @tweet %>
+
+<h1>Users</h1>
+
+<%= will_paginate @users %>
+
+<ul class="users">
+  <%= render @users %>
+</ul>
+
+<%= will_paginate @users %>
+```
