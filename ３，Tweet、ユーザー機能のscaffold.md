@@ -121,3 +121,9 @@ https://github.com/muraikenta/twitter/tree/chapter3　　
 
 
 ・app/assets/stylesheets/scaffold.css.scssを削除
+
+・sublime text にpackage controlを導入
+「View > Show Console」でコンソール画面を出して、以下をコピペ
+```
+import urllib2,os; pf='Package Control.sublime-package'; ipp = sublime.installed_packages_path(); os.makedirs( ipp ) if not os.path.exists(ipp) else None; urllib2.install_opener( urllib2.build_opener( urllib2.ProxyHandler( ))); open( os.path.join( ipp, pf), 'wb' ).write( urllib2.urlopen( 'http://sublime.wbond.net/' +pf.replace( ' ','%20' )).read()); print( 'Please restart Sublime Text to finish installation') 
+```
