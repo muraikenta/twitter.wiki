@@ -4,11 +4,7 @@
 ### sshの手順
 ①鍵の生成 $ ssh-keygen -t rsa
 
-②ホームディレクトリで $vim progate.pemして秘密鍵をペースト
-
-③chmod 400 progate.pemでパーミッションを変更
-
-④サーバーログイン $ ssh ユーザー名@IPアドレス
+②サーバーログイン $ ssh ユーザー名@IPアドレス
 
 ### 実行環境構築
 
