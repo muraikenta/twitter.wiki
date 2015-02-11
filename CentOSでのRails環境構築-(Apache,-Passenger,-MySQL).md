@@ -1,0 +1,144 @@
+
+## Rubyのインストール
+
+### sshの手順
+①鍵の生成 $ ssh-keygen -t rsa
+
+②ホームディレクトリで $vim progate.pemして秘密鍵をペースト
+
+③chmod 400 progate.pemでパーミッションを変更
+
+④サーバーログイン $ ssh ユーザー名@IPアドレス
+
+### 実行環境構築
+
+$ sudo yum -y update
+
+$ sudo yum install
+git make gcc-c++ patch
+libyaml-devel libffi-devel libicu-devel
+zlib-devel readline-devel
+mysql mysql-devel sqlite sqlite-devel
+
+
+### rbenvのインストール
+
+$ cd
+
+$ git clone git://github.com/sstephenson/rbenv.git .rbenv
+
+$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
+
+$ source .bash_profile
+
+$ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
+
+$ exec $SHELL
+
+$ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+
+### Rubyインストール
+
+$ rbenv install 2.0.0-p481
+
+$ rbenv global 2.0.0-p481
+
+$ gem install bundler --no-ri --no-rdoc
+
+
+## Apache & Passenger のインストール
+
+### Apacheのインストール
+
+**必要なパッケージのインストール**
+
+$ sudo yum install httpd httpd-devel curl-devel
+
+**自動起動の設定**
+
+$ chkconfig /etc/init.d/httpd
+
+$ chkconfig httpd on
+
+$ chkconfig --list httpd
+
+### Passengerのインストール
+
+$ gem install passenger --no-ri --no-rdoc
+
+$ sudo chmod o+x "/home/ec2-user"
+
+$ passenger-install-apache2-module
+
+**/etc/httpd/conf.d/passenger.conf**
+
+LoadModule~の部分はpassenger-installのときに出てくるやつをコピペ
+
+```
+LoadModule passenger_module /usr/local/rbenv/versions/1.9.3-p392/lib/ruby/gems/1.9.1/gems/passenger-4.0.5/libout/apache2/mod_passenger.so
+PassengerRoot /usr/local/rbenv/versions/1.9.3-p392/lib/ruby/gems/1.9.1/gems/passenger-4.0.5
+PassengerDefaultRuby /usr/local/rbenv/versions/1.9.3-p392/bin/ruby
+
+<VirtualHost *:80>
+  ServerName sample
+  DocumentRoot /var/www/html/progate/public
+  RailsEnv production
+  <Directory /var/www/html/progate/public>
+    AllowOverride all
+    Options -MultiViews
+  </Directory>
+</VirtualHost>
+```
+
+### サーバー再起動
+$ sudo service httpd restart
+
+### railsのインストール
+$ gem install rails --no-ri --no-doc
+
+$ rbenv rehash
+
+
+### (必要ならば)ImageMagickのインストール
+
+$ sudo yum install ImageMagick ImageMagick-devel
+
+
+## MySQLのインストール
+
+**Gemfile(追記)**
+
+```
+group :production do
+  gem 'mysql2'
+
+end
+```
+
+$ bundle install --path vendor/bundle
+
+**config/database.yml**
+
+```
+production:
+  adapter: mysql2
+  reconnect: false
+  encoding: utf8
+  database: progate
+  pool: 5
+  username: progate
+  password: zeroxone
+  socket: /var/lib/mysql/mysql.sock
+```
+
+## MySQLをutf-8に
+
+$ mysql --help | grep my.cnf
+
+my.cnfの場所を調べて、
+
+$ vim (my.cnfの場所)
+
+http://babiy3104.hateblo.jp/entry/2014/02/13/000219
+
+$ rake db:migrate RAILS_ENV=production
