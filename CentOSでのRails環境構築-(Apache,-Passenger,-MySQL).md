@@ -145,10 +145,10 @@ production:
   adapter: mysql2
   reconnect: false
   encoding: utf8
-  database: progate
+  database: DB名
   pool: 5
-  username: progate
-  password: zeroxone
+  username: ユーザー名
+  password: パスワード
   socket: /var/lib/mysql/mysql.sock
 ```
 
