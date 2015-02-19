@@ -6,6 +6,19 @@
 
 ②サーバーログイン $ ssh ユーザー名@IPアドレス
 
+### ユーザーの追加
+$ useradd progate  
+$ passwd progate  
+パスワードを入力  
+  
+visudo
+```
+root    ALL=(ALL)       ALL
+progate    ALL=(ALL)    ALL
+```
+ログアウトし、作成したユーザーでログインし直す。
+$ ssh ユーザー名@ドメイン
+
 ### 実行環境構築
 
 $ sudo yum -y update
@@ -62,7 +75,7 @@ $ chkconfig --list httpd
 
 $ gem install passenger --no-ri --no-rdoc
 
-$ sudo chmod o+x "/home/ec2-user"
+$ sudo chmod o+x "/home/ユーザー名"
 
 $ passenger-install-apache2-module
 
