@@ -1,6 +1,3 @@
-
-## Rubyのインストール
-
 ### sshの手順
 ①鍵の生成 $ ssh-keygen -t rsa
 
@@ -18,6 +15,8 @@ progate    ALL=(ALL)    ALL
 ```
 ログアウトし、作成したユーザーでログインし直す。
 $ ssh ユーザー名@ドメイン
+
+## Rubyのインストール
 
 ### 実行環境構築
 
@@ -112,6 +111,19 @@ $ rbenv rehash
 
 $ sudo yum install ImageMagick ImageMagick-devel
 
+## Railsプロジェクトの作成
+$ cd
+$ mkdir rails_projects
+$ cd rails_projects
+$ rails new progate
+$ git init
+$ git add .
+$ git commit -am "first commit"
+$ git remote add github githubのリポジトリのURL
+$ git pull github master
+
+シンボリックリンクの作成  
+$ ln -s /home/ユーザー名/rails_projects/progate /var/www/html/progate/public
 
 ## MySQLのインストール
 
