@@ -119,13 +119,13 @@ $ cd
 $ mkdir rails_projects
 $ cd rails_projects
 $ rails new progate
+$ cd progate
 $ git init
 $ git add .
 $ git commit -am "first commit"
 $ git remote add github githubのリポジトリのURL
 $ git pull github master
 $ bundle install
-$
 
 シンボリックリンクの作成  
 $ ln -s /home/ユーザー名/rails_projects/progate /var/www/html/progate/public
