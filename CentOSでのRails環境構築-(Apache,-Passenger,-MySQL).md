@@ -29,7 +29,7 @@ $ sudo yum install
 git make gcc-c++ patch
 libyaml-devel libffi-devel libicu-devel
 zlib-devel readline-devel
-mysql mysql-service mysql-devel sqlite sqlite-devel
+mysql mysql-server mysql-devel sqlite sqlite-devel
 
 
 ### rbenvのインストール
