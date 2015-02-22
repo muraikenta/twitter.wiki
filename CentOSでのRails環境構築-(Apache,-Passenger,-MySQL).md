@@ -128,7 +128,7 @@ $ git pull github master
 $ bundle install
 
 シンボリックリンクの作成  
-$ ln -s /home/ユーザー名/rails_projects/progate /var/www/html/progate/public
+$ ln -s /home/ユーザー名/rails_projects/progate /var/www/html/progate
 
 ## MySQLのインストール
 
