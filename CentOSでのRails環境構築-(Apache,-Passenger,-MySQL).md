@@ -26,7 +26,7 @@ $ sudo yum install
 git make gcc-c++ patch
 libyaml-devel libffi-devel libicu-devel
 zlib-devel readline-devel
-mysql mysql-devel sqlite sqlite-devel
+mysql mysql-service mysql-devel sqlite sqlite-devel
 
 
 ### rbenvのインストール
@@ -136,6 +136,24 @@ group :production do
   gem 'mysql2'
 
 end
+```
+
+## MySQL初期化処理
+
+```
+sudo service mysqld start #初回の初期化処理
+sudo mysqladmin -u root password pass(=passは任意のpassword※あとで使う)
+sudo /sbin/chkconfig mysqld on
+```
+
+## databaseの作成
+
+```
+#db作成
+mysql -u root -p
+#password入力(先のmysqlで作った任意のpassword)
+mysql> CREATE DATABASE app_development;
+mysql exit;
 ```
 
 $ bundle install --path vendor/bundle
