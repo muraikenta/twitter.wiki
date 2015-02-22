@@ -74,11 +74,11 @@ $ chkconfig --list httpd
 
 $ gem install passenger --no-ri --no-rdoc
 
-$ sudo chmod o+x "/home/ユーザー名"
+$ sudo chmod o+x /home/ユーザー名
 
 $ passenger-install-apache2-module
 
-**/etc/httpd/conf.d/passenger.conf**
+**sudo vi /etc/httpd/conf.d/passenger.conf**
 
 LoadModule~の部分はpassenger-installのときに出てくるやつをコピペ
 
