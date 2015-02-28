@@ -115,17 +115,23 @@ $ rbenv rehash
 $ sudo yum install ImageMagick ImageMagick-devel
 
 ## Railsプロジェクトの作成
-$ cd
-$ mkdir rails_projects
-$ cd rails_projects
-$ rails new progate
-$ cd progate
-$ git init
-$ git add .
-$ git commit -am "first commit"
-$ git remote add github githubのリポジトリのURL
-$ git pull github master
-$ bundle install
+$ cd  
+$ mkdir rails_projects  
+$ cd rails_projects  
+$ rails new progate  
+$ cd progate  
+
+### git
+$ git init  
+$ git add .  
+$ git commit -am "first commit"  
+$ git remote add github githubのリポジトリのURL  
+$ git config --global user.email "test@example.com"  
+$ git config --global user.name "Your Name"  
+$ git pull github master  
+CONFLICTがたくさん起きたら
+$ git checkout --theirs .  
+$ bundle install  
 
 シンボリックリンクの作成  
 $ ln -s /home/ユーザー名/rails_projects/progate /var/www/html/progate
