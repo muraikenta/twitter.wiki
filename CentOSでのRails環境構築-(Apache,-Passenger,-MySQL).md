@@ -155,6 +155,18 @@ sudo mysqladmin -u root password pass(=passは任意のpassword※あとで使�
 sudo /sbin/chkconfig mysqld on
 ```
 
+## MySQLをutf-8に
+
+$ mysql --help | grep my.cnf
+
+my.cnfの場所を調べて、
+
+$ vim (my.cnfの場所)
+
+http://babiy3104.hateblo.jp/entry/2014/02/13/000219
+
+$ rake db:migrate RAILS_ENV=production
+
 ## databaseの作成
 
 ```
@@ -182,15 +194,3 @@ production:
   password: パスワード
   socket: /var/lib/mysql/mysql.sock
 ```
-
-## MySQLをutf-8に
-
-$ mysql --help | grep my.cnf
-
-my.cnfの場所を調べて、
-
-$ vim (my.cnfの場所)
-
-http://babiy3104.hateblo.jp/entry/2014/02/13/000219
-
-$ rake db:migrate RAILS_ENV=production
