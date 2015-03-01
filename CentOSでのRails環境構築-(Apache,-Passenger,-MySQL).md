@@ -137,7 +137,7 @@ nokogiriがインストールできないとでたら、以下を入力
 $ sudo yum install libxml2-devel libxslt-devel
 
 シンボリックリンクの作成  
-$ ln -s /home/ユーザー名/rails_projects/progate /var/www/html/progate
+$ sudo ln -s /home/ユーザー名/rails_projects/progate /var/www/html/progate
 
 ## MySQLのインストール
 
