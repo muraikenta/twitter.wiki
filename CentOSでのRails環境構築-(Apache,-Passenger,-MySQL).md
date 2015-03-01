@@ -132,7 +132,7 @@ $ git pull github master
 CONFLICTがたくさん起きたら
 $ git checkout --theirs .  
 $ bundle install  
-nokogiriがインストールできないとでたら、以下を入力。再度$ bundle installする
+nokogiriがインストールできないとでたら、以下を入力。再度bundle installする
 $ sudo yum install libxml2-devel libxslt-devel
 
 シンボリックリンクの作成  
