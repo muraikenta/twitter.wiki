@@ -69,7 +69,7 @@ $ sudo yum install httpd httpd-devel curl-devel
 
 $ chkconfig /etc/init.d/httpd
 
-$ chkconfig httpd on
+$ sudo chkconfig httpd on
 
 $ chkconfig --list httpd
 
