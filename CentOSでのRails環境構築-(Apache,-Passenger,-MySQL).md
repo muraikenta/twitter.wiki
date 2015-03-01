@@ -174,8 +174,8 @@ $ rake db:migrate RAILS_ENV=production
 mysql -u root -p
 #password入力(先のmysqlで作った任意のpassword)
 mysql> CREATE DATABASE DB名;
-#ユーザーの作成
-mysql> CREATE USER 'ユーザー名'@'localhost' IDENTIFIED by 'パスワード';
+#ユーザーの作成（権限も与える）
+mysql> GRANT ALL ON *.* TO ユーザ名@"localhost"IDENTIFIED BY "パスワード";
 mysql exit;
 ```
 
