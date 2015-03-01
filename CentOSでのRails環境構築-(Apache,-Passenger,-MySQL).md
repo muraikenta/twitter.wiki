@@ -133,6 +133,7 @@ CONFLICTがたくさん起きたら
 $ git checkout --theirs .  
 $ bundle install  
 nokogiriがインストールできないとでたら、以下を入力 
+
 $ sudo yum install libxml2-devel libxslt-devel
 
 シンボリックリンクの作成  
