@@ -161,7 +161,9 @@ sudo /sbin/chkconfig mysqld on
 #db作成
 mysql -u root -p
 #password入力(先のmysqlで作った任意のpassword)
-mysql> CREATE DATABASE app_development;
+mysql> CREATE DATABASE DB名;
+#ユーザーの作成
+mysql> CREATE USER 'ユーザー名'@'localhost' IDENTIFIED by 'パスワード';
 mysql exit;
 ```
 
